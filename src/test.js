@@ -107,6 +107,16 @@ testN(
   "501 502 503 5035 504 505 506 507 508 509 51 511 512 513 514 515 516 517 518 519"
 );
 
+// The bounds may be passed in either order; the keys are still ascending.
+testN("52", "50", 2, "505 51");
+testN("52", "50", 3, "505 51 515");
+testN(
+  "52",
+  "50",
+  20,
+  "501 502 503 5035 504 505 506 507 508 509 51 511 512 513 514 515 516 517 518 519"
+);
+
 /**
  * @param {string | null} a
  * @param {string | null} b

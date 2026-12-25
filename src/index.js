@@ -579,6 +579,13 @@ export function generateNKeysBetween(
   }
   const mid = Math.floor(n / 2);
   const c = generateKeyBetween(a, b, digits, intDigits);
+  // generateKeyBetween accepts its bounds in either order.  swap them here too,
+  // so that the keys on each side of `c` come out in ascending order.
+  if (a > b) {
+    const temp = a;
+    a = b;
+    b = temp;
+  }
   return [
     ...generateNKeysBetween(a, c, mid, digits, intDigits),
     c,
